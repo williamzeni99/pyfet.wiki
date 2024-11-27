@@ -7,6 +7,7 @@ Follow each necessary step carefully, and feel free to open an issue for correct
 
 
 1. [Installation](https://github.com/williamzeni99/pyfet/wiki/Installation)
-2. [User Guide](https://github.com/williamzeni99/pyfet/wiki/UserGuide)
-3. [For Developers](https://github.com/williamzeni99/pyfet/wiki/ForDevelopers)
+2. [Setup config.js](https://github.com/williamzeni99/pyfet/wiki/Setup-config.js)
+3. [User Guide](https://github.com/williamzeni99/pyfet/wiki/UserGuide)
+4. [For Developers](https://github.com/williamzeni99/pyfet/wiki/ForDevelopers)
  
