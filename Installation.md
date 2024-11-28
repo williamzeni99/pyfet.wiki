@@ -1,6 +1,6 @@
 # Introduction
 
-Installing Pyfet should be very easy for Ubuntu like systems. In detail, pyfet is a python tool that implements [poetry](https://python-poetry.org/docs/) as package manager, it uses the [Italian CIE library](https://github.com/italia/cie-middleware-linux) for signing documents and [libsslkeylog](https://github.com/leo9800/libsslkeylogfile) to store sessionkeys while sniffing traffic during acquisition. In addition, it downloads the emails from google and microsoft domains with their respective api applying OAuth scheme, accordingly to the latest directives. 
+Installing Pyfet should be very easy for Ubuntu like systems. In detail, pyfet is a python tool that implements [poetry](https://python-poetry.org/docs/) as package manager, it uses the [Italian CIE library](https://github.com/italia/cie-middleware-linux) for signing documents and [libsslkeylog](https://github.com/leo9800/libsslkeylogfile) to store sessionkeys while sniffing traffic during acquisition. In addition, it downloads the emails from google and microsoft domains with their respective api applying OAuth scheme, according to the latest directives. 
 
 # install.sh 
 To install pyfet please cd where you want pyfet to be installed (**$HOME** is suggested) and download the repo by doing:
