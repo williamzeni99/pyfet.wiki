@@ -23,11 +23,13 @@ The script will do the following instruction:
 1. It installs the needed dependencies with `sudo apt install`
 2. It checks for `pyenv`, if not installed it runs the pyenv installation as described [here](https://github.com/pyenv/pyenv?tab=readme-ov-file#linuxunix)
 3. It checks for `poetry`, if not installed it runs the poetry installation as described [here](https://python-poetry.org/docs/)
-4. It installs python 3.11 with pyenv
+4. It installs python 3.11 with pyenv if not already present
 5. It sets as default behavior for poetry to create virtual enviroments directly in the project folder (look [here](https://python-poetry.org/docs/configuration/#local-configuration))
 6. It sets as local version for the poetry project python 3.11
 7. It appends to `~.bashrc` the path for the execution (**WARNING:** this means that if you move pyfet in another directory the `pyfet` command will break)
 8. It downloads and installs `libiconv.so` from [here](https://www.gnu.org/software/libiconv/)
+
+Note that install.sh is thought for virgin machines, as for acquisition the best practice is to use a clean machine. If you have strange configurations for poetry or pyenv the install.sh will probably fail. Anyway the project is "easy" thanks to poetry, so if you read the install.sh file you should be able to manually install pyfet without any problems. Feel free to open an Issue if necessary. 
 
 # Post installation
 After the installation `pyfet` should work from your terminal. Most of the commands should work without any further setup steps but for the acquisition it is not the same. The acquisition process can be made with the classical IMAP protocol, but for security reasons most domains block this practice and ask to use their apis. 
