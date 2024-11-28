@@ -1,1 +1,1 @@
-this is the user guide
+In this wiki section I will explain in details what `pyfet` can do and which are its commands. Please note 
