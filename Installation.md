@@ -31,4 +31,4 @@ The script will do the following instruction:
 
 # Post installation
 After the installation `pyfet` should work from your terminal. Most of the commands should work without any further setup steps but for the acquisition it is not the same. The acquisition process can be made with the classical IMAP protocol, but for security reasons most domains block this practice and ask to use their apis. 
-To setup `pyfet` to work with google api or microsoft api please read [Setup Acquisition](todo)
+To setup `pyfet` to work with google api or microsoft api please read [Setup Acquisition](https://github.com/williamzeni99/pyfet/wiki/Setup-config.json)
