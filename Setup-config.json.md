@@ -23,8 +23,27 @@ You are done! Please note that any time you want to acquire a new gmail account 
 You can do it by entering your google cloud project, go to **APIs & services** > **OAuth consent screen** > **Add Users**. 
 If you are not interested in microsoft accounts please skip the next section. 
 
+# Microsoft Entra ID
+Setting up a Microsoft Entra ID Free account have been a pain in the ass because I didn't want to leave them my credit card number. Feel free to follow any other online guide to create a working Entra ID project. Just be sure to enable the graph api for emails. 
+
+Now I will list what I have done to get a totally FREE account (with limitations of course) and setup the project
+1. Create a microsoft account with outlook you don't already have one. 
+2. Go to [Azure](https://azure.microsoft.com), press **Get started with Azure** and then **Try Azure for free**
+3. You should be prompt to the login interface, please login with the account you have just created
+4. Now there will be a page asking for your personal data, please fill all the required fields and then click **Next**. 
+5. Ok, now they will ask your bank account information. NOPE, I will not fall for it. Do me a rimjob first. Close the tab. 
+6. Enter [Entra Admin Center](https://entra.microsoft.com) and login with your email. WE ARE IN!
+7. In the side menu, click **Applications** > **App registrations** and then **New registration**
+8. Write the name of the app (`pyfet` in my case), select **Accounts in any organizational directory and personal Microsoft accounts** in the supported account types and leave blank the URI section. Then click **Register**.
+9. Now you will be prompted in your app. Enter in **Authentication** and press **Add a platform**
+10. Select **Mobile and desktop applications** and in custom redirects add `http://localhost`, click **Configure**, then press **Add URI** and add  `http://127.0.0.1` and `https://127.0.0.1`. When you have done, press **Save** at the end of the page.
+11. Go to **API permissions** and click **Add a permission**. Click on **Microsoft Graph** > **Delegated permissions** and the under **OpenId** permissions tick _email_ and _profile_, under **Mail** thick _Mail.Read_. When you have done it, press **Add permissions** at the end of the page. 
+
+You are done! You can find the `Microsoft Credentials` (you will need just the application client ID) in your application page. Set up config.json to end the configuration.   
+
+
 # Set up config.js
 Go to the pyfet installation folder (`pyfet_path`) and then go to `pyfet_path/pyfet`. There you will find a `config_example.json`. Copy and paste it in the same folder and rename it as `config.json`. Open it and copy and paste the needed `Google Credentials` and `Microsoft Credentials` in the json. The json field's names are the same of the ones you have in the credentials, please do not touch them. 
 
 Set up completed! You are ready to user `pyfet` freely. 
-If you want, you can have multiple config.json file as you can pass the path as argument in pyfet. More info in the User Guide
+If you want, you can have multiple config.json file as you can pass the path as argument in pyfet. More info in the [User Guide](https://github.com/williamzeni99/pyfet/wiki/UserGuide)
