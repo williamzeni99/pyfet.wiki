@@ -39,11 +39,11 @@ Now I will list what I have done to get a totally FREE account (with limitations
 10. Select **Mobile and desktop applications** and in custom redirects add `http://localhost`, click **Configure**, then press **Add URI** and add  `http://127.0.0.1` and `https://127.0.0.1`. When you have done, press **Save** at the end of the page.
 11. Go to **API permissions** and click **Add a permission**. Click on **Microsoft Graph** > **Delegated permissions** and the under **OpenId** permissions tick _email_ and _profile_, under **Mail** thick _Mail.Read_. When you have done it, press **Add permissions** at the end of the page. 
 
-You are done! You can find the `Microsoft Credentials` (you will need just the application client ID) in your application page. Set up config.json to end the configuration.   
+You are done! You can find the `Microsoft Credentials` (you will need just the application client ID) in your application page. Set up config.json to end the configuration. **Attention!** The authentication will work as long as you are a free microsoft account (ie outlook, hotmail). If you want to acquire a business account you need your **Tenant (Directory ID)** to be inserted in the allowed applications of the business.
 
 
 # Set up config.js
-Go to the pyfet installation folder (`pyfet_path`) and then go to `pyfet_path/pyfet`. There you will find a `config_example.json`. Copy and paste it in the same folder and rename it as `config.json`. Open it and copy and paste the needed `Google Credentials` and `Microsoft Credentials` in the json. The json field's names are the same of the ones you have in the credentials, please do not touch them. 
+Go to the pyfet installation folder (`pyfet_path`) and then go to `pyfet_path/pyfet`. There you will find a `config_example.json`. Copy and paste it in the same folder and rename it as `config.json`. Open it and copy and paste the needed `Google Credentials` and `Microsoft Credentials` in the json. The json field's names are the same of the ones you have in the credentials, please do not touch them. You can modify the port number for google, if you know there is already another service using it.  
 
 Set up completed! You are ready to user `pyfet` freely. 
 If you want, you can have multiple config.json file as you can pass the path as argument in pyfet. More info in the [User Guide](https://github.com/williamzeni99/pyfet/wiki/UserGuide)
