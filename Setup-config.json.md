@@ -23,7 +23,7 @@ You are done! Please note that any time you want to acquire a new gmail account 
 You can do it by entering your google cloud project, go to **APIs & services** > **OAuth consent screen** > **Add Users**. 
 If you are not interested in microsoft accounts please skip the next section. 
 
-# Microsoft Entra ID
+# Microsoft Entra ID (updated on 28/11/2024)
 Setting up a Microsoft Entra ID Free account have been a pain in the ass because I didn't want to leave them my credit card number. Feel free to follow any other online guide to create a working Entra ID project. Just be sure to enable the graph api for emails. 
 
 Now I will list what I have done to get a totally FREE account (with limitations of course) and setup the project
