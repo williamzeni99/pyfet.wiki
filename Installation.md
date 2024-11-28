@@ -16,7 +16,7 @@ chmod +x install.sh
 ./install.sh 
 ```
 
-At this point the installation will start asking for `sudo`. Please **do not** run `sudo ./install.sh` , the script will run `sudo` when needed.
+At this point the installation will start asking for `sudo` privileges. Please **do not** run `sudo ./install.sh` , the script will run `sudo` when needed.
 
 ## Script in the detail  
 The script will do the following instruction:
