@@ -43,7 +43,8 @@ You are done! You can find the `Microsoft Credentials` (you will need just the a
 
 
 # Set up config.js
-Go to the pyfet installation folder (`pyfet_path`) and then go to `pyfet_path/pyfet`. There you will find a `config_example.json`. Copy and paste it in the same folder and rename it as `config.json`. Open it and copy and paste the needed `Google Credentials` and `Microsoft Credentials` in the json. The names of the JSON fields match those in the credentials. Please do not modify them. You can modify the port number for google, if you know there is already another service using it.  
+Go to the pyfet installation folder (`pyfet_path`) and then go to `pyfet_path/pyfet/config`. There you will find a `config_example.json`. Copy and paste it in the same folder and rename it as `config.json`. Open it and copy and paste the needed `Google Credentials` and `Microsoft Credentials` in the json. The names of the JSON fields match those in the credentials. Please do not modify them. You can modify the port number for google, if you know there is already another service using it.
+As you can see, in the `config.json` you will find also `api_keys`. In this section you can add and setup the service you want to use between the supported one. Each of this api can be used for acquisition or analysis purposes. Please check the source code under `pyfet_path/pyfet/scanner/checks` to see when they are used and how. 
 
 Set up completed! You are ready to user `pyfet` freely. 
 If you want, you can have multiple config.json file as you can pass the path as argument in pyfet. More info in the [User Guide](https://github.com/williamzeni99/pyfet/wiki/UserGuide)
