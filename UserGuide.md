@@ -1,4 +1,4 @@
-In this wiki section I will explain in details what `pyfet` can do and which are its commands. Please note that some of the commands can be upgraded, so only trust the source code 👍🏻 (I will try to keep this wiki updated as much I can). 
+In this wiki section I will explain in detail what `pyfet` can do and which are its commands. Please note that some of the commands can be upgraded, so only trust the source code 👍🏻 (I will try to keep this wiki updated as much I can). 
 
 The project uses [typer](https://typer.tiangolo.com/), a nice cli library. Whenever you want, you can add `--help` to see the description of the command and its arguments. For more infos on the cli usage, please look at `pyfet --help`. 
 
