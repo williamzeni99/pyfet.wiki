@@ -124,13 +124,14 @@ ARC ([Authenticated Received Chain](https://en.wikipedia.org/wiki/Authenticated_
 This tool utilizes dkimpy to handle ARC validation but includes an additional log under specific conditions. As noted in the [Microsoft community](https://learn.microsoft.com/en-us/archive/blogs/tzink/why-does-my-email-from-facebook-that-i-forward-from-my-outlook-com-account-get-rejected) (see also this [related article](https://wordtothewise.com/2016/12/dkim-canonicalization-or-why-microsoft-breaks-your-mail/)), Microsoft often disrupts DKIM signatures because it modifies the email body.
 
 A common example of such modifications is the addition of tags like [EXTERNAL] in the subject line of emails sent from external domains to an organization. While this feature is helpful for identifying external emails, it inadvertently breaks the DKIM signature by altering the email's content. Unfortunately, there is no way to prevent or undo these changes once the email is modified.
-Handling the Issue
 
 The tool assumes that if the ARC chain is valid up until the last hop, and the email fails ARC only after arriving at a Microsoft account, this is expected behavior. In such cases:
 * A Warning is raised to indicate that the ARC failure is likely due to Microsoft's alterations, not a forgery or other malicious activity.
 * This helps the forensic expert understand that the broken DKIM signature at the final hop is normal in this context.
 
 This approach ensures transparency while accommodating the known behaviors of email services like Microsoft that unintentionally disrupt email authentication protocols.
+
+As for DKIM check, the DNS records used for validating the ARC chain are not the correct ones, because we should have the ones used during the server validation process. However, the guidelines used for DKIM are still valid also for the ARC chain.  
 
 
 ## ATTACHMENTS DATE check
