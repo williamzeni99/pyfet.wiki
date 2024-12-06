@@ -1,1 +1,10 @@
-this is fordevelopers
+The Developer guide is made to describe in detail which was the idea behind Pyfet and explain how to properly use the many interfaces to build new login methods, signature systems and email checks. 
+
+# History and scope
+**Pyfet** was born as part of my computer engineering thesis at the Politecnico di Milano. Under the guidance of my advisor, Prof. Stefano Zanero, I had the opportunity to develop my thesis in collaboration with Secure Network, a leading cybersecurity company. I chose to focus on the field of Digital Forensics, a challenging and highly specialized area of study.
+
+My work was supervised by Marcello Pogliani, my company mentor, who suggested creating a forensic tool for email analysis. Over the first few weeks, I delved into his past case studies, explored various ISO standards, and reviewed academic papers on the topic. It quickly became clear to me that forensic research is a complex and multifaceted domain.
+
+As I began exploring existing open-source tools for email acquisition and analysis, I noticed significant gaps. Most tools lacked an optimal, fully open-source, and free system for managing and signing evidence during acquisition. The analysis of email headers, a critical component in forensic investigations, was often limited and superficial. Moreover, I found that these tools rarely provided guidance for their users. While it’s true that such tools are primarily aimed at highly skilled professionals, I believe the responsibility to prevent misuse or misinterpretation of results lies with the tool itself.
+
+This realization led to the development of **Pyfet**, a support tool designed primarily for Italian forensic experts but adaptable to the broader forensic community. Pyfet’s goal is to assist forensic technicians in both the acquisition and analysis phases of email investigations. As described in the previous sections, the tool already supports a range of services. At its core, however, it was built with a modular architecture to allow for the seamless addition of new features, ensuring its flexibility and scalability for future enhancements. 
