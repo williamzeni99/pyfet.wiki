@@ -157,7 +157,7 @@ Now the check will be done with the others one.
 
 
 # Extras on config.json
-If you want to add extra data in the `config.json` file, please remember to add additional methods in class `Config` in `config/config.py`. For instance:
+If you want to add extra data in the `config.json` file, please remember to add additional methods in class `Config` in `config/config.py`, and use just the Config object in the project. For instance:
 
 config.json
 ```
