@@ -56,7 +56,71 @@ To add a new OAuth you need to implement the abstract class `Auth`. Please add a
 After having develop your class, you need few more steps. Configure `config.json` to add the login method:
 
 ```
+{   
+    "logins":{
+        "google":{
+            "client_id":"SECRET", 
+            "client_secret":"SECRET", 
+            "server_port":8000
+        }, 
+        "microsoft":{
+            "client_id":"SECRET"
+        },
+        /*my new login method*/
+        "aruba":{
+            "aruba_data_x":"SECRET", 
+            "aruba_data_y":"SECRET", 
+            "aruba_data_z":8000,
+            ...
+        }, 
+    }, 
+...
 ```
+The data inserted here must be kept secret and should be used by the command `__init__()` in creating your `Auth` (for instance `__init__(aruba_data_x, aruba_data_y, aruba_data_z)`. Then you have to properly add the authentication method to the function `def getAuth_from_domain(domain:str, config:Config)-> Tuple[Auth, str]` in `utils/mail.py`
+```
+def getAuth_from_domain(domain:str, config:Config)-> Tuple[Auth, str]:
+
+    domain_data = config.get_login(domain)
+
+    if domain=="google":
+        google=domain_data
+        client_id=google["client_id"] #stuff like this can raise exceptions, please take care of it
+        client_secret=google["client_secret"]
+        port=google["server_port"]
+
+        if client_id=="":
+            return None, "you forget to configure client_id in the configuration file"
+        if client_secret=="":
+            return None, "you forget to configure client_secret in the configuration file"
+        if port=="":
+            return None, "you forget to configure port in the configuration file"
+
+        return GoogleOAuth(client_id=client_id, client_secret=client_secret, port=port), None
+    
+    ...
+   
+
+    # Adding my new login method
+    if domain=="aruba":
+        aruba=domain_data
+        aruba_value_x = ...
+        aruba_value_y = ...
+        ...
+
+        if aruba_value_x =="" or aruba_value_x not accettable:
+            return None, "you forget to configure aruba_value_x in the configuration file"
+
+        if aruba_value_y =="" or aruba_value_y not accettable:
+            return None, "you forget to configure aruba_value_y in the configuration file"
+        ....
+        
+
+        return ArubaOAuth(aruba_value_x, aruba_value_y, ...), None
+    
+    return None, "domain not implemented yet"
+
+```
+
 
 
  
