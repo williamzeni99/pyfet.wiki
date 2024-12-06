@@ -156,6 +156,70 @@ def scan(self, config:Config)->Tuple[bool, List[str]]:
 Now the check will be done with the others one. 
 
 
+# Extras on config.json
+If you want to add extra data in the `config.json` file, please remember to add additional methods in class `Config` in `config/config.py`. For instance:
+
+config.json
+```
+      ...
+        "microsoft":{
+            "client_id":"SECRET"
+        }
+    }, 
+    "api_keys":{
+        "virustotal": "SECRET"
+    },
+    "sign_methods":[
+        "CIE",
+        "PEM"
+    ],
+
+   "my_new_stuff":{
+        ...
+   }
+}
+```
+
+Config class
+```
+
+class Config:
+
+    def __init__(self, filepath:Path):
+        self.filepath = filepath
+        with open(filepath, 'r') as file:
+            self.data = json.load(file)
+
+
+    def get_login_domains(self)->list[str]:
+        if "logins" not in self.data:
+            raise Exception("config.js is malformed. Look at the wiki for more info")        
+        return list(self.data.get('logins', {}).keys())
+    
+    def get_login(self, key:str)->object:
+        if "logins" not in self.data:
+            raise Exception("config.js is malformed. Look at the wiki for more info")
+        
+        data = self.data["logins"]
+        if key not in data:
+            raise Exception(f"{key} is missing in logins list")
+        
+        return data[key]
+
+    ...
+    # my new stuff methods
+    def get_my_new_stuff(self, additional_attributes)->what_to_return:
+       if something is not fine:
+          raise Execepiton("this key is not fine")
+
+       return what_to_return
+
+    def get_my_new_stuff_2(self, additional_attributes)->what_to_return:
+       if something is not fine:
+          raise Execepiton("this key is not fine")
+
+       return what_to_return
+```
 
 
  
