@@ -4,7 +4,7 @@ The project uses [typer](https://typer.tiangolo.com/), a nice cli library. Whene
 
 **DISCLAIMER**: Pyfet is designed to follow the best practices about digital evidence collection and digital evidence analysis. However, it is the responsibility of the user to ensure that the tool is used in compliance with local laws and regulations. This tool must be used as a support tool by forensic experts. Always look at the source code and please open an issue if you see something wrong. 
 
-
+If you want to add new login methods or functionalities in general, please refers to the [Developers Guide](https://github.com/williamzeni99/pyfet/wiki/ForDevelopers)
 
 # pyfet get
 
