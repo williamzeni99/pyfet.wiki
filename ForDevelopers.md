@@ -121,6 +121,41 @@ def getAuth_from_domain(domain:str, config:Config)-> Tuple[Auth, str]:
 
 ```
 
+# How to add a new check for the email 
+All the checks used are included in `scanner/checks`. To create a new one, please use the `Check` abstract class and implement the method inside.The class name should by something like: **NEWCHECK_check**. A Check has one `FET` email associated, that is the one to verify. If you have additional attributes to add, such as api keys, please add them to the `config.json` file, and add the attributes to **__init__()**. The method `do_check()` must return a boolean and a list of logs. Please look at other checks to understand how it should work. 
+
+Once you have created you class, please append the check to the method `scan()` in `scanner.py`
+```
+
+def scan(self, config:Config)->Tuple[bool, List[str]]:
+        from pyfet.scanner.checks.check_interface import Check
+        from pyfet.scanner.checks.dkim_check import DKIM_check
+        from pyfet.scanner.checks.spf_check import SPF_check
+        from pyfet.scanner.checks.arc_chain_check import ARC_CHAIN_check
+        from pyfet.scanner.checks.attachments_date_check import ATTACHMENTS_DATE_check
+        from pyfet.scanner.checks.virustotal_check import VIRUSTOTAL_check
+        from pyfet.scanner.checks.dmarc_check import DMARC_check
+
+        # Import the new check
+        from pyfet.scanner.checks.mynew_check import NEWCHECK_check        
+
+        todos_check:list[Check]=[]
+        todos_check.append(SPF_check(fet=self))
+        todos_check.append(DKIM_check(fet=self))
+        todos_check.append(DMARC_check(fet=self))
+        todos_check.append(ARC_CHAIN_check(fet=self))
+        todos_check.append(ATTACHMENTS_DATE_check(fet=self))
+        todos_check.append(VIRUSTOTAL_check(fet=self, api_key=config.get_api_key("virustotal")))
+        
+        # MY New check
+        todos_check.append(NEWCHECK_check(fet=self, data_x=config.get_data_x(), data_x=config.get_data_y() ... ))
+
+        
+```
+
+Now the check will be done with the others one. 
+
+
 
 
  
