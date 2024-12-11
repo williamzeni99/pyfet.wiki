@@ -34,3 +34,12 @@ Note that install.sh is thought for virgin machines, as for acquisition the best
 # Post installation
 After the installation `pyfet` should work from your terminal. Most of the commands should work without any further setup steps but for the acquisition it is not the same. The acquisition process can be made with the classical IMAP protocol, but for security reasons most domains block this practice and ask to use their apis. 
 To setup `pyfet` to work with google api or microsoft api please read [Setup config.json](https://github.com/williamzeni99/pyfet/wiki/Setup-config.json)
+
+# unistall.sh
+You can unistall `pyfet` whenever you want by cd in your `pyfet_dir` and by doing:
+```
+chmod +x uninstall.sh
+./uninstall.sh 
+```
+
+The script will ask if you want do uninstall Pyenv (eventually python 3.11) and Poetry and it will remove the venv of `pyfet`. It will not remove the installed packages. So the downloaded repository will remain untouched (also the `config.json` file). 
