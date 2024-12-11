@@ -1,4 +1,4 @@
-After having followed al the steps of the [Installation](https://github.com/williamzeni99/pyfet/wiki/Installation), if you want to make the acquisition working with google or microsoft accounts, you need to setup the **config.json** file.
+After having followed al the steps of the [Installation](https://github.com/williamzeni99/pyfet/wiki/Installation), if you want to make the acquisition working with google or microsoft accounts, you need to setup the **config.json** file. Notice that you can acquire a mail box also with IMAP, but most of the email providers are starting to not support it anymore. 
 
 # Google Cloud (updated on 28/11/2024)
 If you are not interested in acquiring gmail accounts please go to next section. 
