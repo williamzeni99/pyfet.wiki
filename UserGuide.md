@@ -143,7 +143,10 @@ As always, the time of sending is retrieved from the Received headers.
 ## VIRUSTOTAL check
 Additionally to the date check, the `sha256` of the attachment payload is computed and it is verified with [Virustotal](https://www.virustotal.com) service. VirusTotal is an online service that aggregates antivirus engines, URL scanners, and other tools to analyze files, URLs, domains, and IP addresses for malicious content. It provides a centralized platform for detecting and identifying malware, phishing sites, and other cybersecurity threats. VirusTotal is widely used by individuals, cybersecurity researchers, and organizations to assess the safety of files and online resources.
 
-Pyfet signals if the attachments are considered malicious and reports it. 
+Pyfet signals if the attachments are considered malicious.
+
+## HOMOGRAPHIC check
+[IDN homograph attack](https://en.wikipedia.org/wiki/IDN_homograph_attack) is a common type of attack in phishing scenarios. Pyfet simply controls the `From Header` and verifies if it doesn't contain latin characters.   
 
 ## Output example for scan
 
@@ -171,6 +174,7 @@ Pyfet signals if the attachments are considered malicious and reports it.
       -> attachments date check: 1 attachments found, 1 contain useful date
       -> attachements date check: PASS
       -> virustotal check: attachment biglietto-4763172203899925221.pdf not found
+      -> homographic attack check: PASSED
   [-] email: 35f7d60b2f6b592724a4a36870b6554bea6f77d47ecb80956bcdb4afa2d246b7.eml 
       -> spf present: True
       -> spf well formatted: True
