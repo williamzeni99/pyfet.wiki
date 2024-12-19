@@ -155,29 +155,31 @@ A simple way to check if an email has been spoofed is to check if the Return-Pat
 
 ```
 [-] Scan started
-  [-] email: 298a44d43082e2fb00ec3c91514a57374b7af7dfd407ce0b6b7ec093e69cbb51.eml 
+  [-] email: 54e9641751f1223ef7b0742bd4941863479e6a75a7e231e357b4c81cfb5dfff1.eml 
       -> spf present: True
       -> spf well formatted: True
       -> spf result: pass
-      -> found sender-ip in spf record: 5.43.248.48
+      -> found sender-ip in spf record: 209.85.220.73
       -> found spf-ip in received header: True
       -> return path is present: True
       -> return-path is well formatted: True
       -> tested spf now (this is not a digital evidence)
-        [5.43.248.48][noreply@trenord.it]: pass, sender SPF authorized
+        [209.85.220.73][3vdwDZwgTD8Qxy-1ozv8kmmy4x32.qyyqvo.myw3o236svvskw9oxsqwksv.myw@gaia.bounces.google.com]: pass, sender SPF authorized
       -> dkims present: True
       -> dkim-0 is well formatted: True
-      -> dkim-0 is passed: False 
+      -> dkim-0 tags well formatted: True
+      -> dkim-0 is passed: True with date 1728306366
       -> dmarcs present: True
       -> dmarc-0 is well formatted: True
       -> dmarc-0 is passed: True
       -> dmarc-0 dkim tag: pass
       -> dmarc-0 spf tag: pass
       -> arc-chain validation result: pass, success
-      -> attachments date check: 1 attachments found, 1 contain useful date
-      -> attachements date check: PASS
-      -> virustotal check: attachment biglietto-4763172203899925221.pdf not found
+      -> attachments date check: No attachments found, skipped
+      -> virustotal check: No attachments found, skipped
       -> homographic attack check: PASSED
+      -> returnpath check: PASS - Domains match
+
   [-] email: 35f7d60b2f6b592724a4a36870b6554bea6f77d47ecb80956bcdb4afa2d246b7.eml 
       -> spf present: True
       -> spf well formatted: True
