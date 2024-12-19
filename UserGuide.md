@@ -148,6 +148,9 @@ Pyfet signals if the attachments are considered malicious.
 ## HOMOGRAPHIC check
 [IDN homograph attack](https://en.wikipedia.org/wiki/IDN_homograph_attack) is a common type of attack in phishing scenarios. Pyfet simply controls the `From Header` and verifies if it doesn't contain latin characters.   
 
+## RETURNPATH check
+A simple way to check if an email has been spoofed is to check if the Return-Path domain matches the From domain. If it doesn't, the possible scenarios are: the email has been spoofed or the email has been sent from a proxy. Using a proxy is common when you use services [MailChimp](https://mailchimp.com/) so be sure to further investigate if the domains don´t match.  
+
 ## Output example for scan
 
 ```
