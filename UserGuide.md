@@ -151,6 +151,9 @@ Pyfet signals if the attachments are considered malicious.
 ## RETURNPATH check
 A simple way to check if an email has been spoofed is to check if the Return-Path domain matches the From domain. If it doesn't, the possible scenarios are: the email has been spoofed or the email has been sent from a proxy. Using a proxy is common when you use services [MailChimp](https://mailchimp.com/) so be sure to further investigate if the domains don´t match.  
 
+## IPGEOLOCATION check
+This is not a real check. Basically it provides some information about the sender ip using the (IpGeolocation)[https://ipgeolocation.io/ip-location-api.html] api. To retrieve the sender ip, it searches for the first public ip found in the Received header, starting from the bottom. Notice that the header can be spoofed and the is no way to actually verify it. 
+
 ## Output example for scan
 
 ```
@@ -179,6 +182,8 @@ A simple way to check if an email has been spoofed is to check if the Return-Pat
       -> virustotal check: No attachments found, skipped
       -> homographic attack check: PASSED
       -> returnpath check: PASS - Domains match
+      -> ip geolocation check: Sender IP 50.31.156.113 is located in Chicago, United States, isp - AC PM LLC
+
 
   [-] email: 35f7d60b2f6b592724a4a36870b6554bea6f77d47ecb80956bcdb4afa2d246b7.eml 
       -> spf present: True
