@@ -31,6 +31,16 @@ The script will do the following instruction:
 
 Note that install.sh is thought for virgin machines, as for acquisition the best practice is to use a clean machine. If you have strange configurations for poetry or pyenv the install.sh will probably fail. Anyway the project is "easy" thanks to poetry, so if you read the install.sh file you should be able to manually install pyfet without any problems. Feel free to open an Issue if necessary. 
 
+## Other shells
+Currently, pyfet installation work just for `bash` terminal. If you want `pyfet` to work in other shells as well you probably just need to append the path of the installation in your terminal configuration. For instance, if you want to add pyfet in `zsh` just execute the following code
+
+```
+echo "export PATH=\"\$PATH:$install_dir/.venv/bin\"" >> ~/.zshrc
+```
+
+where `$install_dir` is your installation directory (where you have place the repo folder)
+
+
 # Post installation
 After the installation `pyfet` should work from your terminal. Most of the commands should work without any further setup steps but for the acquisition it is not the same. The acquisition process can be made with the classical IMAP protocol, but for security reasons most domains block this practice and ask to use their apis. 
 To setup `pyfet` to work with google api or microsoft api please read [Setup config.json](https://github.com/williamzeni99/pyfet/wiki/Setup-config.json)
